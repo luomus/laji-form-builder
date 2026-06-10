@@ -909,10 +909,16 @@ describe("fields", () => {
 
 
 			it("can be removed with false", async () => {
-				const form = { fields: [ { name: "gatherings", fields: [
-					{ name: "geometry", validators: { geometry: false } }
-				]} ]};
-				const schemaFormat: any = await fieldService.masterToSchemaFormat(form, LANG);
+				const form = {
+					fields: [
+						{
+							name: "gatherings",
+							fields: [ { name: "geometry", validators: { geometry: false } } ],
+							validators: { length: false }
+						}
+					]
+				};
+				const schemaFormat: any = await fieldService.masterToSchemaFormat(form as any, LANG);
 				expect(schemaFormat.validators).toEqual({});
 			});
 		});

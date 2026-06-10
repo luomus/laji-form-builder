@@ -302,6 +302,39 @@ const defaultDateValidator: DefaultValidator = {
 	},
 };
 
+const defaultGatheringsCountValidator: DefaultValidator = {
+	validators: {
+		length: {
+			options: {
+				maximum: 200,
+				message: "@gatheringsMaxCountValidation"
+			},
+			translations: {
+				"@gatheringsMaxCountValidation": {
+					en: "Too many gatherings. Maximum is 200",
+					sv: "För många sammankomster. Högst 200 tillåts",
+					fi: "Liian monta paikkaa. Saa olla enintään 200"
+				}
+			}
+		}
+	},
+	warnings: {
+		length: {
+			options: {
+				maximum: 150,
+				message: "@gatheringsMaxCountWarning"
+			},
+			translations: {
+				"@gatheringsMaxCountWarning": {
+					en: "You have reported over 150 gatherings. Maximum is 200",
+					sv: "Du har rapporterat över 150 sammankomster. Högsta tillåtna antal är 200",
+					fi: "Olet ilmoittanut yli 150 paikkaa. Paikkoja saa olla enintään 200"
+				}
+			}
+		}
+	}
+};
+
 /* 
  * Validation is done context-aware, so that e.g. { "MY.document": { geometry: <validator> } } will validate each
  * MY.geometry (MY.document's geometry), but not e.g. MNP.geometry (MNP.namedPlace's geometry). If the field pointer is
@@ -312,7 +345,8 @@ const defaultValidators: Record<string, Record<string, DefaultValidator>> = {
 		"geometry": defaultGeometryValidator,
 		"/gatherings/geometry": defaultGatheringGeometryWarnings,
 		"dateBegin": defaultDateValidator,
-		"dateEnd": defaultDateValidator
+		"dateEnd": defaultDateValidator,
+		"gatherings": defaultGatheringsCountValidator
 	}
 };
 
