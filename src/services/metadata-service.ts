@@ -1,6 +1,6 @@
 import ApiClient from "../api-client";
-import { Property, PropertyContext, PropertyRange, Range, Lang, Class, JSONSchema, Field } from "../model";
-import { reduceWith, fetchJSON, JSONSchemaBuilder, multiLang, unprefixProp } from "../utils";
+import { Property, PropertyRange, Range, Lang, Class, JSONSchema, Field } from "../model";
+import { reduceWith, JSONSchemaBuilder, multiLang, unprefixProp } from "../utils";
 import UsesMemoization from "./uses-memoization";
 
 export default class MetadataService extends UsesMemoization {
@@ -16,10 +16,6 @@ export default class MetadataService extends UsesMemoization {
 	setLang(lang: Lang) {
 		this.lang = lang;
 	}
-
-	getPropertiesContextFor = this.memoize((context: string) => 
-		fetchJSON<{"@context": Record<string, PropertyContext>}>(`https://schema.laji.fi/context/${context}.jsonld`)
-			.then(result => result["@context"]))
 
 	getPropertiesForEmbeddedProperty = this.memoize(
 		async (property: string, lang = "multi", signal?: AbortSignal): Promise<Property[]> => 
